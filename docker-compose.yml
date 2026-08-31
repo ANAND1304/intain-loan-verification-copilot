@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lvc-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-loan_verification}
+      POSTGRES_USER: ${POSTGRES_USER:-loan_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-loan_admin_dev_pw}
+    ports:
+      - "5432:5432"
+    volumes:
+      - lvc_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-loan_admin} -d ${POSTGRES_DB:-loan_verification}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: lvc-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-loan_verification}
+      DB_USERNAME: ${POSTGRES_USER:-loan_admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-loan_admin_dev_pw}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-key-change-me-in-production-please-01234567}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:3000,http://localhost:8081}
+      SEED_DEMO_USERS: ${SEED_DEMO_USERS:-true}
+      SEED_DEFAULT_PASSWORD: ${SEED_DEFAULT_PASSWORD:-Password123!}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080/api}
+    container_name: lvc-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8081:80"
+
+volumes:
+  lvc_pg_data:

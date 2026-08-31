@@ -1,0 +1,20 @@
+[
+  { "ruleCode": "REQUIRED_FIELDS_MISSING",      "defaultSeverity": "CRITICAL", "enabled": true, "description": "Required field(s) missing from the loan record" },
+  { "ruleCode": "MISSING_LOAN_ID",              "defaultSeverity": "CRITICAL", "enabled": true, "description": "Loan ID is missing or blank" },
+  { "ruleCode": "DUPLICATE_LOAN_ID",            "defaultSeverity": "CRITICAL", "enabled": true, "description": "Loan ID appears more than once across imports" },
+  { "ruleCode": "INVALID_DATE_FORMAT",          "defaultSeverity": "CRITICAL", "enabled": true, "description": "A date field could not be parsed" },
+  { "ruleCode": "INVALID_NUMERIC_VALUE",        "defaultSeverity": "CRITICAL", "enabled": true, "description": "A numeric field is not a valid number" },
+  { "ruleCode": "NEGATIVE_PRINCIPAL",           "defaultSeverity": "CRITICAL", "enabled": true, "description": "Original principal is negative" },
+  { "ruleCode": "NEGATIVE_BALANCE",             "defaultSeverity": "CRITICAL", "enabled": true, "description": "Current balance is negative" },
+  { "ruleCode": "BALANCE_EXCEEDS_PRINCIPAL",    "defaultSeverity": "CRITICAL", "enabled": true, "description": "Current balance is greater than original principal" },
+  { "ruleCode": "MATURITY_BEFORE_ORIGINATION",  "defaultSeverity": "CRITICAL", "enabled": true, "description": "Maturity date is before the origination date" },
+  { "ruleCode": "INVALID_PAYMENT_STATUS",       "defaultSeverity": "WARNING",  "enabled": true, "description": "Payment status is not one of the recognized values" },
+  { "ruleCode": "PAYMENT_STATUS_DPD_MISMATCH",  "defaultSeverity": "WARNING",  "enabled": true, "description": "Payment status is inconsistent with days past due" },
+  { "ruleCode": "MISSING_DOCUMENT_STATUS",      "defaultSeverity": "WARNING",  "enabled": true, "description": "Document status is missing for the loan" },
+  { "ruleCode": "STALE_RECORD",                 "defaultSeverity": "WARNING",  "enabled": true, "description": "Record has not been updated within the freshness window (180 days)" },
+  { "ruleCode": "CONFLICTING_SOURCE_VALUES",    "defaultSeverity": "WARNING",  "enabled": true, "description": "Loan tape and servicer update disagree on one or more fields" },
+  { "ruleCode": "INVALID_STATE_CODE",           "defaultSeverity": "WARNING",  "enabled": true, "description": "Borrower state is not a valid two-letter US state/territory code" },
+  { "ruleCode": "CLOSED_WITH_POSITIVE_BALANCE", "defaultSeverity": "CRITICAL", "enabled": true, "description": "Loan is marked closed/paid off but still shows a positive balance" },
+  { "ruleCode": "SUSPECT_DUPLICATE_BORROWER",   "defaultSeverity": "INFO",     "enabled": true, "description": "Borrower + loan amount + origination date combination looks duplicated" },
+  { "ruleCode": "INTEREST_RATE_OUT_OF_RANGE",   "defaultSeverity": "WARNING",  "enabled": true, "description": "Interest rate falls outside the expected sane range (0-36%)" }
+]

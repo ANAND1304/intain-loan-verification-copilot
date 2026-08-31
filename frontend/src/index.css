@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/*
+  Design system: "verification ledger".
+  A loan-data trust product should feel like a well-run back office, not a
+  consumer app - closer to an audit binder than a dashboard toy. Ink chrome,
+  paper canvas, a brass "seal" accent reserved for verified records, and a
+  monospace face for anything that is literally data (loan IDs, hashes,
+  amounts) so it reads as record-of-truth rather than decorative UI copy.
+*/
+@theme {
+  --color-ink: #151922;
+  --color-ink-soft: #262c3a;
+  --color-paper: #f7f5ef;
+  --color-card: #ffffff;
+  --color-line: #e3ddcd;
+  --color-text: #1b1f27;
+  --color-text-muted: #63687a;
+
+  --color-brass: #b8863b;
+  --color-brass-soft: #f1e4c8;
+
+  --color-pass: #1f7a5c;
+  --color-pass-soft: #e3f2ec;
+  --color-warning: #c97a2e;
+  --color-warning-soft: #faead9;
+  --color-critical: #b8433b;
+  --color-critical-soft: #fbe7e5;
+  --color-info: #3b6ea8;
+  --color-info-soft: #e6eef7;
+
+  --font-display: 'Source Serif 4', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-text);
+  }
+  ::selection {
+    background-color: var(--color-brass-soft);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-mono-data {
+    font-family: var(--font-mono);
+    letter-spacing: -0.01em;
+  }
+}

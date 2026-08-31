@@ -1,0 +1,5 @@
+[
+  { "email": "operator@example.com", "role": "DATA_OPERATOR", "fullName": "Olivia Operator", "password": "Password123!" },
+  { "email": "reviewer@example.com", "role": "REVIEWER",      "fullName": "Raj Reviewer",    "password": "Password123!" },
+  { "email": "consumer@example.com", "role": "DATA_CONSUMER", "fullName": "Casey Consumer",  "password": "Password123!" }
+]
